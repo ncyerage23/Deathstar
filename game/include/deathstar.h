@@ -1,0 +1,81 @@
+/*
+ * Death Star -- game header
+ * 
+ * Probably only need one of these, ngl, but yeah.  
+ * 
+ */
+
+#ifndef DEATHSTAR_H
+#define DEATHSTAR_H
+
+#include "ds_engine.h"
+
+/* ----- GLOBALS ----- */
+#define GRAVITY     0.3
+extern int current_map;
+extern bool has_key;
+extern bool has_coin;
+
+/* ----- PLAYER ----- */
+typedef enum {
+    IDLE,
+    RUNNING,
+    JUMPING,
+    FALLING,
+    LANDED,
+} PlayerState;
+
+typedef struct player {
+    float x, y;
+    float dx, dy;
+
+    int w, h;
+    int sprite;
+
+    PlayerState state;
+    bool right;
+
+    int anim;
+} player;
+
+extern player p;
+void player_init();
+void player_update();
+void player_draw();
+
+
+/* ----- LEVEL ----- */
+#define MAX_LEVELS  10
+
+void level_zero_update();
+void level_one_update();
+void level_two_update();
+void level_three_update();
+void level_spikes_update();
+
+
+typedef struct level {
+    const char* room_path;
+    const char* ent_path;
+
+    const char* filename;
+    void (*level_init)(void);
+
+
+    void (*level_update)(void);
+} level;
+
+typedef struct level_control {
+    int current_level;
+    level arr[MAX_LEVELS];
+    int n;
+} level_control;
+
+extern level_control lvl_ctrl;
+void level_init();
+void load_level(int n);
+void level_update();
+
+
+
+#endif
