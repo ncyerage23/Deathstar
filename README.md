@@ -37,5 +37,3 @@ levels as possible. I plan to develop this side of the code heavily before I get
 
 This demo version of the game will be pretty small, both in scope and size. It should take at most an hour to beat, and even that's probably too much. The initial inspiration
 was Celeste Classic on Pico-8 (you can tell by the color palette), and that's really what I'm working towards. 
-
-test.
