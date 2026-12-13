@@ -54,17 +54,12 @@ uint32_t render_getPixel(drenderer* r, int x, int y, RenderLayer l);
 
 
 // (not done) render text to current layer
-// void render_text();
-
-
-// clear current layer
-void render_clear(drenderer* r);
-
+void render_text();
 
 // (not done yet) render sprite, map, or tile (will need data struct or something)
-// void render_sprite();
-// void render_tile();
-// void render_map();
+void render_sprite();
+void render_tile();
+void render_map();
 
 
 #endif

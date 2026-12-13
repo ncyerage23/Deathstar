@@ -23,11 +23,23 @@ bool buttonp(DS_Key k);
 
 
 /* ----- RENDERING ----- */
+void layer(RenderLayer l);
+
 void sprite(int num, int x, int y, bool flipx, bool flipy);
 void tile(int num, int x, int y);
 void pixel(int x, int y, uint32_t c);
 void map();
 
+uint32_t pget(int x, int y, RenderLayer l);
+
+typedef struct DS_Rect {
+    int x, y;
+    int w, h;
+} DS_Rect;
+
+void rect(DS_Rect* r, uint32_t c);
+void rectF(DS_Rect* r, uint32_t c);
+void line(int x1, int y1, int x2, int y2, uint32_t c);
 
 /* ----- DATA ----- */
 int mapget(int x, int y);

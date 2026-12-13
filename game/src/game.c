@@ -150,8 +150,10 @@ void game_update()
 
 void game_draw()
 {
+    layer(LAYER_LEVEL);
     map();
 
+    layer(LAYER_SPRITE);
     enlist_draw();
     objlist_draw();
 

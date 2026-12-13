@@ -5,6 +5,7 @@
  * 
  */
 
+#include "ds_engine.h"
 #include "c_control.h"
 
 bool button(DS_Key k)
@@ -75,4 +76,44 @@ int time()
 
 void quit() {
     control.running = false;
+}
+
+
+void layer(RenderLayer l)
+{
+    render_layer(&control.renderer, l);
+}
+
+uint32_t pget(int x, int y, RenderLayer l)
+{
+    if (x >= control.renderer.width || y >= control.renderer.height) return 0;  
+    return render_getPixel(&control.renderer, x, y, l);
+}
+
+
+SDL_Rect ds_to_sdl_rect(DS_Rect* r)
+{
+    return (SDL_Rect){
+        .x = r->x,
+        .y = r->y,
+        .w = r->w,
+        .h = r->h
+    };
+}
+
+void rect(DS_Rect* r, uint32_t c)
+{
+    SDL_Rect rct = ds_to_sdl_rect(r);
+    render_rect(&control.renderer, &rct, c);
+}
+
+void rectF(DS_Rect* r, uint32_t c)
+{
+    SDL_Rect rct = ds_to_sdl_rect(r);
+    render_rectF(&control.renderer, &rct, c);
+}
+
+void line(int x1, int y1, int x2, int y2, uint32_t c)
+{
+    render_line(&control.renderer, x1, y1, x2, y2, c);
 }

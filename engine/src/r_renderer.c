@@ -77,8 +77,6 @@ void render_start(drenderer* r)
 
     SDL_SetRenderDrawColor(r->renderer, 27, 27, 27, 0xff);
     SDL_RenderClear(r->renderer);
-
-    render_layer(r, 0);
 }
 
 
@@ -177,10 +175,4 @@ void render_line(drenderer* r, int x1, int y1, int x2, int y2, uint32_t c)
 
     set_color(r, c);
     SDL_RenderDrawLine(r->renderer, x1, y1, x2, y2);
-}
-
-
-void render_clear(drenderer* r)
-{
-    SDL_RenderClear(r->renderer);
 }
