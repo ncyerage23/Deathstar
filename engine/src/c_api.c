@@ -117,3 +117,9 @@ void line(int x1, int y1, int x2, int y2, uint32_t c)
 {
     render_line(&control.renderer, x1, y1, x2, y2, c);
 }
+
+
+void text(const char* str, int x, int y, uint32_t c)
+{
+    render_text(&control.renderer, str, c, x, y);
+}

@@ -2,7 +2,7 @@
 
 CC      = gcc
 CFLAGS  = -Wall -Wextra -g -Iengine/include -Igame/include
-LDLIBS  = -lmingw32 -lSDL2main -lSDL2 -lSDL2_image
+LDLIBS  = -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf
 
 BDIR       = build
 ENG_SRC		= $(wildcard engine/src/*.c)

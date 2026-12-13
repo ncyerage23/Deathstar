@@ -51,6 +51,13 @@ bool renderer_init(drenderer* r, SDL_Window* w, SDL_Rect copyRect, int width, in
         SDL_SetTextureBlendMode(r->render_layer[i], SDL_BLENDMODE_BLEND);
     }
 
+
+    r->font = TTF_OpenFont("assets/misc/testfont.ttf", 16);
+    if (!r->font) {
+        printf("Font Error: %s\n", TTF_GetError());
+        return false;
+    }
+
     return true;
 }
 
@@ -62,6 +69,8 @@ void renderer_close(drenderer* r)
         SDL_DestroyTexture(r->render_layer[i]);
         r->render_layer[i] = NULL;
     }
+
+    TTF_CloseFont(r->font);
 
     SDL_DestroyRenderer(r->renderer);
     r->renderer = NULL;
@@ -175,4 +184,34 @@ void render_line(drenderer* r, int x1, int y1, int x2, int y2, uint32_t c)
 
     set_color(r, c);
     SDL_RenderDrawLine(r->renderer, x1, y1, x2, y2);
+}
+
+
+
+void render_text(drenderer* r, const char* str, uint32_t c, int x, int y)
+{
+    if (!r || !r->rendering) return;
+
+    SDL_SetRenderTarget(r->renderer, NULL);
+
+    uint8_t rr, g, b, a;
+    rr = (c >> 24) & 0xff;
+    g = (c >> 16) & 0xff;
+    b = (c >> 8) & 0xff;
+    a = c & 0xff;
+    SDL_Color col = {rr, g, b, a};
+
+    SDL_Surface* surf = TTF_RenderUTF8_Solid(
+        r->font,
+        str,
+        col
+    );
+
+    SDL_Texture* tex = SDL_CreateTextureFromSurface(r->renderer, surf);
+    SDL_Rect dst = { x, y, surf->w, surf->h };
+    SDL_RenderCopy(r->renderer, tex, NULL, &dst);
+    SDL_FreeSurface(surf);
+    SDL_DestroyTexture(tex);
+
+    SDL_SetRenderTarget(r->renderer, r->render_layer[r->current_layer]);
 }

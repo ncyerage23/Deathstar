@@ -22,6 +22,7 @@ typedef struct drenderer {
 
     int width, height;
 
+    TTF_Font* font;
 } drenderer;
 
 
@@ -54,7 +55,8 @@ uint32_t render_getPixel(drenderer* r, int x, int y, RenderLayer l);
 
 
 // (not done) render text to current layer
-void render_text();
+void render_text(drenderer* r, const char* str, uint32_t c, int x, int y);
+
 
 // (not done yet) render sprite, map, or tile (will need data struct or something)
 void render_sprite();

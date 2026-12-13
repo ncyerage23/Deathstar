@@ -41,6 +41,9 @@ void rect(DS_Rect* r, uint32_t c);
 void rectF(DS_Rect* r, uint32_t c);
 void line(int x1, int y1, int x2, int y2, uint32_t c);
 
+void text(const char* str, int x, int y, uint32_t c);
+
+
 /* ----- DATA ----- */
 int mapget(int x, int y);
 void load_map(const char* path);

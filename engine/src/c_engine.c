@@ -19,6 +19,17 @@ bool engine_init()
         return false;
     }
 
+    int imgFlags = IMG_INIT_PNG;
+    if ( !(IMG_Init(imgFlags) & imgFlags) ) {
+        printf( "SDL Image could not be initialized bro\tSDL Error: %s\n", SDL_GetError() );
+        return false;
+    }
+
+    if (TTF_Init() < 0) {
+        printf( "SDL ttf could not be initialized dawg\tSDL Error: %s\n", TTF_GetError() );
+        return false;
+    }
+
     
     test = window_init(
         &control.window,
@@ -49,13 +60,6 @@ bool engine_init()
         128
     );
     if (!test) return false;
-
-
-    int imgFlags = IMG_INIT_PNG;
-    if ( !(IMG_Init(imgFlags) & imgFlags) ) {
-        printf( "SDL Image could not be initialized bro\tSDL Error: %s\n", SDL_GetError() );
-        return false;
-    }
 
 
     test = data_init(
@@ -94,6 +98,7 @@ void engine_close()
 
     SDL_ShowCursor(SDL_ENABLE);
 
+    TTF_Quit();
     IMG_Quit();
     SDL_Quit();
 }
