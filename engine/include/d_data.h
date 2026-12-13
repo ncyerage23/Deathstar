@@ -9,11 +9,13 @@
 #define D_DATA_H
 
 #include "ds_engine_internal.h"
+#include "ds_external.h"
 
 #define TILE_LEN            8
 #define SHEET_ROW           4
 #define ACTOR_SPRITE_COUNT  20
 #define TILE_COUNT          13
+#define SPLASH_MAX          5
 
 typedef struct ddata {
     SDL_Texture* actors;
@@ -21,6 +23,8 @@ typedef struct ddata {
 
     SDL_Rect actor_rects[ACTOR_SPRITE_COUNT];
     SDL_Rect tile_rects[TILE_COUNT];
+
+    SDL_Texture* splashes[SPLASH_MAX];          // idk why I keep calling them "splashes" but it's sticking. Screen-sized images. 
 
     int map[16 * 16];
 } ddata;

@@ -45,8 +45,8 @@ bool engine_init()
         &control.renderer,
         control.window.win,
         copyRect, 
-        128,
-        128
+        SCREEN_WIDTH,
+        SCREEN_HEIGHT
     );
     if (!test) return false;
 

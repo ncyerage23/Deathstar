@@ -9,7 +9,7 @@
 #define DS_ENGINE_H
 
 
-/* ----- INCLUDES ----- */
+/* ----- INCLUDES/DEFINES ----- */
 #include <stdio.h>
 #include <stdbool.h>
 #include "i_input_external.h"

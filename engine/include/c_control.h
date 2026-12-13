@@ -9,6 +9,7 @@
 #define C_CONTROL_H
 
 #include "ds_engine_internal.h"
+#include "ds_external.h"
 #include "r_renderer.h"
 #include "d_data.h"
 #include "i_input.h"
