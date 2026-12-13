@@ -7,12 +7,9 @@
 
 #include "r_renderer.h"
 
-const int GAME_WIDTH = 128;
-const int GAME_HEIGHT = 128;
-
 
 /* ----- INIT/CLOSE ----- */
-bool renderer_init(drenderer* r, SDL_Window* w, SDL_Rect copyRect)
+bool renderer_init(drenderer* r, SDL_Window* w, SDL_Rect copyRect, int width, int height)
 {
     if ( !(SDL_WasInit(SDL_INIT_VIDEO) & SDL_INIT_VIDEO) ) {
         printf("SDL was not initialized.\n");
@@ -31,31 +28,40 @@ bool renderer_init(drenderer* r, SDL_Window* w, SDL_Rect copyRect)
     }
 
 
-    r->game_texture = SDL_CreateTexture(
-        r->renderer, 
-        SDL_PIXELFORMAT_RGBA8888,
-        SDL_TEXTUREACCESS_TARGET,
-        GAME_WIDTH,
-        GAME_HEIGHT
-    );
-
-    if (r->game_texture == NULL) {
-        printf( "Game Texture could not be initialized.\tSDL Error: %s\n", SDL_GetError());
-        return false;
-    }
-
-    r->game_width = GAME_WIDTH;
-    r->game_height = GAME_HEIGHT;
-
+    r->rendering = false;
+    r->current_layer = LAYER_BACKGROUND;
     r->copyRect = copyRect;
+    r->width = width;
+    r->height = height;
+
+    for (int i = 0; i < LAYER_COUNT; i++) {
+        r->render_layer[i] = SDL_CreateTexture(
+            r->renderer,
+            SDL_PIXELFORMAT_RGBA8888,
+            SDL_TEXTUREACCESS_TARGET,
+            width, 
+            height
+        );
+
+        if (r->render_layer[i] == NULL) {
+            printf("Render Layer %d could not be initialized. SDL Error: %s\n", i, SDL_GetError());
+            return false;
+        }
+
+        SDL_SetTextureBlendMode(r->render_layer[i], SDL_BLENDMODE_BLEND);
+    }
 
     return true;
 }
 
 void renderer_close(drenderer* r)
 {
-    SDL_DestroyTexture(r->game_texture);
-    r->game_texture = NULL;
+    if (!r) return;
+    
+    for (int i = 0; i < LAYER_COUNT; i++) {
+        SDL_DestroyTexture(r->render_layer[i]);
+        r->render_layer[i] = NULL;
+    }
 
     SDL_DestroyRenderer(r->renderer);
     r->renderer = NULL;
@@ -65,19 +71,116 @@ void renderer_close(drenderer* r)
 /* ----- START/FINISH RENDERING ----- */
 void render_start(drenderer* r)
 {   
-    SDL_SetRenderDrawColor(r->renderer, 27, 27, 27, 0xff);      // for now at least, to differentiate the game from the rest of the screen
+    if (!r || r->rendering) return;
+    
+    r->rendering = true;
+
+    SDL_SetRenderDrawColor(r->renderer, 27, 27, 27, 0xff);
     SDL_RenderClear(r->renderer);
 
-    SDL_SetRenderTarget(r->renderer, r->game_texture);
-    SDL_SetRenderDrawColor(r->renderer, 0, 0, 0, 0xff);
-    SDL_RenderClear(r->renderer);
+    render_layer(r, 0);
 }
 
 
 void render_end(drenderer* r)
 {
+    if (!r || !r->rendering) return;
+    
     SDL_SetRenderTarget(r->renderer, NULL);
-    SDL_RenderCopy(r->renderer, r->game_texture, NULL, &r->copyRect);
+
+    SDL_SetRenderDrawColor(r->renderer, 0, 0, 0, 0xff);
+    SDL_RenderFillRect(r->renderer, &r->copyRect);
+    
+    for (int i = 0; i < LAYER_COUNT; i++)
+        SDL_RenderCopy(r->renderer, r->render_layer[i], NULL, &r->copyRect);
 
     SDL_RenderPresent(r->renderer);
+
+    r->rendering = false;
+}
+
+
+void render_layer(drenderer* r, RenderLayer l)
+{
+    if (!r || !r->rendering) return;
+
+    SDL_SetRenderTarget(r->renderer, r->render_layer[l]);
+    SDL_SetRenderDrawColor(r->renderer, 0, 0, 0, 0);
+    SDL_RenderClear(r->renderer);
+    r->current_layer = l;
+}
+
+
+/* ----- SIMPLE DRAW FUNCTIONS ----- */
+void set_color(drenderer* r, uint32_t c)
+{
+    uint8_t rr, g, b, a;
+    rr = (c >> 24) & 0xff;
+    g = (c >> 16) & 0xff;
+    b = (c >> 8) & 0xff;
+    a = c & 0xff;
+    SDL_SetRenderDrawColor(r->renderer, rr, g, b, a);
+}
+
+void render_rect(drenderer* r, SDL_Rect* rct, uint32_t c)
+{
+    if (!r || !r->rendering) return;
+    
+    set_color(r, c);
+    SDL_RenderDrawRect(r->renderer, rct);
+}
+
+
+void render_rectF(drenderer* r, SDL_Rect* rct, uint32_t c)
+{
+    if (!r || !r->rendering) return;
+    
+    set_color(r, c);
+    SDL_RenderFillRect(r->renderer, rct);
+}
+
+
+void render_setPixel(drenderer* r, int x, int y, uint32_t c)
+{
+    if (!r || !r->rendering) return;
+
+    void* pixels;
+    int pitch;
+    SDL_LockTexture(r->render_layer[r->current_layer], NULL, &pixels, &pitch);
+
+    uint32_t* row = (uint32_t*)((uint8_t*)pixels + y * pitch);
+    row[x] = c;
+
+    SDL_UnlockTexture(r->render_layer[r->current_layer]);
+}
+
+
+uint32_t render_getPixel(drenderer* r, int x, int y, RenderLayer l)
+{
+    if (!r) return 0;
+
+    void* pixels;
+    int pitch;
+    SDL_LockTexture(r->render_layer[l], NULL, &pixels, &pitch);
+
+    uint32_t* row = (uint32_t*)((uint8_t*)pixels + y * pitch);
+    uint32_t out = row[x];
+    
+    SDL_UnlockTexture(r->render_layer[l]);
+
+    return out;
+}
+
+void render_line(drenderer* r, int x1, int y1, int x2, int y2, uint32_t c)
+{
+    if (!r || !r->rendering) return;
+
+    set_color(r, c);
+    SDL_RenderDrawLine(r->renderer, x1, y1, x2, y2);
+}
+
+
+void render_clear(drenderer* r)
+{
+    SDL_RenderClear(r->renderer);
 }

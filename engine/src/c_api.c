@@ -20,7 +20,7 @@ bool buttonp(DS_Key k)
 
 void sprite(int num, int x, int y, bool flipx, bool flipy)
 {
-    if (num >= ACTOR_SPRITE_COUNT || x >= control.renderer.game_width || y >= control.renderer.game_height) return;
+    if (num >= ACTOR_SPRITE_COUNT || x >= control.renderer.width || y >= control.renderer.height) return;   
     
     SDL_Rect dst = { x, y, TILE_LEN, TILE_LEN };
     SDL_RendererFlip flip = ( (flipx) ? SDL_FLIP_HORIZONTAL : 0 ) | ( (flipy) ? SDL_FLIP_VERTICAL : 0 );
@@ -30,18 +30,16 @@ void sprite(int num, int x, int y, bool flipx, bool flipy)
 
 void tile(int num, int x, int y)
 {
-    if (num >= TILE_COUNT || x >= control.renderer.game_width || y >= control.renderer.game_height) return;
+    if (num >= TILE_COUNT || x >= control.renderer.width || y >= control.renderer.height) return;
     
     SDL_Rect dst = { x, y, TILE_LEN, TILE_LEN };
     SDL_RenderCopy(control.renderer.renderer, control.data.tiles, &control.data.tile_rects[num], &dst);
 }
 
-void pixel(int x, int y, int r, int g, int b)
+void pixel(int x, int y, uint32_t c)
 {
-    if (x >= control.renderer.game_width || y >= control.renderer.game_height) return;
-
-    SDL_SetRenderDrawColor(control.renderer.renderer, r, g, b, 255);
-    SDL_RenderDrawPoint(control.renderer.renderer, x, y);    
+    if (x >= control.renderer.width || y >= control.renderer.height) return;
+    render_setPixel(&control.renderer, x, y, c);
 }
 
 void map()
@@ -57,7 +55,7 @@ void map()
 
 int mapget(int x, int y)
 {
-    if (x < 0 || x >= control.renderer.game_width || y < 0 || y >= control.renderer.game_height) return -1;
+    if (x < 0 || x >= control.renderer.width || y < 0 || y >= control.renderer.height) return -1;
 
     int xn = x / 8;
     int yn = y / 8;

@@ -27,7 +27,6 @@ bool engine_init()
         0,
         0
     );
-    
     if (!test) return false;
     
 
@@ -45,9 +44,10 @@ bool engine_init()
     test = renderer_init(
         &control.renderer,
         control.window.win,
-        copyRect
+        copyRect, 
+        128,
+        128
     );
-
     if (!test) return false;
 
 
