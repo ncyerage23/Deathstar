@@ -76,6 +76,6 @@ void level_init();
 void load_level(int n);
 void level_update();
 
-
+void debug_view();
 
 #endif

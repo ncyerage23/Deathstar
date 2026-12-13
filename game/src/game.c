@@ -13,6 +13,8 @@ bool has_key, has_coin;
 int current_level;
 level level_list[5];
 
+bool debug = false;
+
 
 void change_level(int newLevel)
 {
@@ -158,4 +160,9 @@ void game_draw()
     objlist_draw();
 
     player_draw();
+
+    if (debug) {
+        layer(LAYER_FOREGROUND);
+        debug_view();
+    }
 }
