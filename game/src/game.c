@@ -13,10 +13,9 @@ bool has_key, has_coin;
 int current_level;
 level level_list[5];
 
-bool debug = true;
+bool debug = false;
 
 GameMode current_gm;
-
 
 
 void game_init()
@@ -40,7 +39,7 @@ void game_update()
 
         int en_collide = enlist_checkCollision();
         if (en_collide != -1) {
-            current_gm = LOSE;
+            reset_level();
             return;
         }
 
@@ -57,7 +56,7 @@ void game_update()
     else if (current_gm == START) {
         if (buttonp(DS_X) || buttonp(DS_C)) {
             current_gm = PLAY;
-            load_level(0);
+            load_level(6);
         }
 
         else if (buttonp(DS_ESCAPE)) quit();

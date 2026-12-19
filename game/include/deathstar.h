@@ -53,6 +53,7 @@ void level_two_update();
 void level_end_update();
 void level_spikes_update();
 void level_scroll_update();
+void level_gate_update();
 
 
 typedef struct level {
@@ -75,6 +76,7 @@ extern level_control lvl_ctrl;
 void level_init();
 void load_level(int n);
 void level_update();
+void reset_level();
 
 void debug_view();
 

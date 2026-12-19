@@ -113,7 +113,7 @@ void player_update()
     }
 
     if (collide_down(p.x + p.dx, p.y + p.dy) == 11 || p.y > 128)
-        current_gm = LOSE;
+        reset_level();
 
     p.x += p.dx;
     p.y += p.dy;

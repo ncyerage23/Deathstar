@@ -17,7 +17,7 @@ void level_zero_update()
 void level_one_update()
 {
     int obj_collide = objlist_checkCollision();
-    if (obj_collide == 0 && buttonp(DS_C)) load_level(5);
+    if (obj_collide == 0 && buttonp(DS_C)) load_level(4);
 }
 
 
@@ -54,4 +54,10 @@ void level_scroll_update()
 {
     int obj_collide = objlist_checkCollision();
     if (obj_collide == 0 && buttonp(DS_C)) load_level(4);
+}
+
+
+void level_gate_update()
+{
+    if (buttonp(DS_C)) load_level(0);
 }

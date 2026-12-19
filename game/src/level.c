@@ -64,7 +64,15 @@ void level_init()
         .level_update = level_scroll_update
     };
 
-    lvl_ctrl.n = 6;
+    lvl_ctrl.arr[6] = (level) {
+        .w = 16,
+        .h = 16,
+        .room_path = "",
+        .ent_path = "assets/entities/ent_gate.txt",
+        .level_update = level_gate_update
+    };
+
+    lvl_ctrl.n = 7;
 }
 
 
@@ -125,6 +133,16 @@ void load_level(int n)
 
     set_room(n);
     load_ents(lvl_ctrl.arr[n].ent_path);
+}
+
+
+void reset_level()
+{
+    enlist_clear();
+    objlist_clear();
+    has_key = false;
+    has_coin = false;
+    load_ents(lvl_ctrl.arr[lvl_ctrl.current_level].ent_path);
 }
 
 

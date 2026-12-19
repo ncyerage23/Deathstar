@@ -76,6 +76,7 @@ bool engine_init()
     data_load_room(&control.data, "assets/maps/map_end.txt");
     data_load_room(&control.data, "assets/maps/map_spikes.txt");
     data_load_room(&control.data, "assets/maps/map_scroll.txt");
+    data_load_room(&control.data, "assets/maps/map_gate.txt");
 
     data_load_splash(&control.data, control.renderer.renderer, "assets/images/background.png");
     data_load_splash(&control.data, control.renderer.renderer, "assets/images/start-screen.png");
