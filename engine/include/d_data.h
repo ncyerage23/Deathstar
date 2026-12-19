@@ -15,7 +15,7 @@
 #define SHEET_ROW           4
 #define ACTOR_SPRITE_COUNT  20
 #define TILE_COUNT          13
-#define SPLASH_MAX          5
+#define SPLASH_MAX          10
 #define MAX_ROOMS           10
 
 typedef struct droom {
