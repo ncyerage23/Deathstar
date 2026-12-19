@@ -13,7 +13,7 @@ bool has_key, has_coin;
 int current_level;
 level level_list[5];
 
-bool debug = false;
+bool debug = true;
 
 
 

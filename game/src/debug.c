@@ -26,4 +26,12 @@ void debug_view()
     
     DS_Rect pr = { (int)p.x, (int)p.y, p.w, p.h };
     rect(&pr, 0x0000ffff);
+
+
+    char line[64];
+    snprintf(line, sizeof(line), "X: %d", (int)p.x);
+    text(line, 0, 0, 0xffffffff);
+
+    snprintf(line, sizeof(line), "Y: %d", (int)p.y);
+    text(line, 0, 17, 0xffffffff);
 }
