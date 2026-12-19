@@ -16,7 +16,7 @@
 #define ACTOR_SPRITE_COUNT  20
 #define TILE_COUNT          13
 #define SPLASH_MAX          10
-#define MAX_ROOMS           10
+#define MAX_ROOMS           20
 
 typedef struct droom {
     int w, h;

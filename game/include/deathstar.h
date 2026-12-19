@@ -45,23 +45,23 @@ void player_draw();
 
 
 /* ----- LEVEL ----- */
-#define MAX_LEVELS  10
+#define MAX_LEVELS  20
 
 void level_zero_update();
 void level_one_update();
 void level_two_update();
-void level_three_update();
+void level_end_update();
 void level_spikes_update();
+void level_scroll_update();
 
 
 typedef struct level {
+    int w, h;
     const char* room_path;
     const char* ent_path;
 
     const char* filename;
     void (*level_init)(void);
-
-
     void (*level_update)(void);
 } level;
 

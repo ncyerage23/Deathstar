@@ -46,11 +46,35 @@ void pixel(int x, int y, uint32_t c)
 void map()
 {
     droom* room = &control.data.room_list[control.current_room];
-    for (int v = 0; v < room->h; v++) {
-        for (int u = 0; u < room->w; u++) {
+    for (int v = 0; v < 16; v++) {
+        for (int u = 0; u < 16; u++) {
             int i = room->layout[v * room->w + u];
             if (i != 0)
                 tile(i, u * 8, v * 8);
+        }
+    }
+}
+
+void map2(int x, int y)
+{
+    droom* room = &control.data.room_list[control.current_room];
+
+    int start_x = x / 8;
+    int start_y = y / 8;
+
+    int off_x = -(x % 8);
+    int off_y = -(y % 8);
+
+    for (int v = 0; v < 17; v++) {
+        for (int u = 0; u < 17; u++) {
+            int tx = start_x + u;
+            int ty = start_y + v;
+
+            if (tx >= room->w || ty >= room->h) continue;
+
+            int i = room->layout[ty * room->w + tx];
+            if (i != 0)
+                tile(i, off_x + u * 8, off_y + v * 8);
         }
     }
 }
@@ -61,7 +85,8 @@ int mapget(int x, int y)
     int xn = x / 8;
     int yn = y / 8;
 
-    return control.data.room_list[control.current_room].layout[yn * 16 + xn];
+    int w = control.data.room_list[control.current_room].w;
+    return control.data.room_list[control.current_room].layout[yn * w + xn];
 }
 
 void set_room(int i)

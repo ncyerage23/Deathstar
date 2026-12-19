@@ -140,7 +140,7 @@ int data_load_room(ddata* data, const char* path)
 
     for (int y = 0; y < room->h; y++) {
         for (int x = 0; x < room->w; x++) {
-            fscanf(f, "%d", &room->layout[y * 16 + x]);
+            fscanf(f, "%d", &room->layout[y * room->w + x]);
         }
     }
 

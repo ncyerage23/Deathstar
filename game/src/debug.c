@@ -34,4 +34,7 @@ void debug_view()
 
     snprintf(line, sizeof(line), "Y: %d", (int)p.y);
     text(line, 0, 17, 0xffffffff);
+
+    snprintf(line, sizeof(line), "LEVEL: %d", lvl_ctrl.current_level);
+    text(line, 0, 34, 0xffffffff);
 }

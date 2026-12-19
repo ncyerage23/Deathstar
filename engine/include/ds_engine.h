@@ -29,6 +29,7 @@ void sprite(int num, int x, int y, bool flipx, bool flipy);
 void tile(int num, int x, int y);
 void pixel(int x, int y, uint32_t c);
 void map();
+void map2(int x, int y);
 
 uint32_t pget(int x, int y, RenderLayer l);
 

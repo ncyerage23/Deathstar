@@ -13,55 +13,10 @@ bool has_key, has_coin;
 int current_level;
 level level_list[5];
 
-bool debug = false;
+bool debug = true;
 
 GameMode current_gm;
 
-
-
-void level_zero_update()
-{
-    int obj_collide = objlist_checkCollision();
-
-    if (!has_key && obj_collide == 0) {
-        has_key = true;
-        objlist_setShown(0, false);
-    }
-    
-    if (obj_collide == 1 && buttonp(DS_C) && has_key) load_level(1);
-}
-
-void level_one_update()
-{
-    int obj_collide = objlist_checkCollision();
-    if (obj_collide == 0 && buttonp(DS_C)) load_level(4);
-}
-
-void level_two_update()
-{
-    int obj_collide = objlist_checkCollision();
-    if (!has_key && obj_collide == 0) {
-        has_key = true;
-        objlist_setShown(0, false);
-    }
-
-    if (obj_collide == 1 && buttonp(DS_C) && has_key) load_level(3);
-}
-
-void level_three_update()
-{
-    int obj_collide = objlist_checkCollision();
-    if (!has_coin && obj_collide == 0) {
-        has_coin = true;
-        current_gm = WIN;
-    }
-}
-
-void level_spikes_update()
-{
-    int obj_collide = objlist_checkCollision();
-    if (obj_collide == 0 && buttonp(DS_C)) load_level(2);
-}
 
 
 void game_init()
@@ -116,6 +71,17 @@ void game_update()
 }
 
 
+void level_draw_test()
+{
+    if (lvl_ctrl.current_level != 5) {
+        map();
+        return;
+    }
+
+    map2(4, 0);     // works!
+}
+
+
 void game_draw()
 {   
     if (current_gm == PLAY) {
@@ -123,7 +89,8 @@ void game_draw()
         splash(0, 0, 0);
 
         layer(LAYER_LEVEL);
-        map();
+
+        level_draw_test();
 
         layer(LAYER_SPRITE);
         enlist_draw();

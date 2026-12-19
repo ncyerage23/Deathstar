@@ -17,36 +17,54 @@ void level_init()
     lvl_ctrl.current_level = -1;
 
     lvl_ctrl.arr[0] = (level) {
+        .w = 16,
+        .h = 16,
         .room_path = "assets/maps/map_0.txt",
         .ent_path = "assets/entities/ent_0.txt",
         .level_update = level_zero_update
     };
 
     lvl_ctrl.arr[1] = (level) {
+        .w = 16,
+        .h = 16,
         .room_path = "assets/maps/map_1.txt",
         .ent_path = "assets/entities/ent_1.txt",
         .level_update = level_one_update
     };
 
-    lvl_ctrl.arr[4] = (level) {
-        .room_path = "assets/maps/map_spikes.txt",
-        .ent_path = "assets/entities/ent_spikes.txt",
-        .level_update = level_spikes_update
-    };
-
     lvl_ctrl.arr[2] = (level) {
+        .w = 16,
+        .h = 16,
         .room_path = "assets/maps/map_2.txt",
         .ent_path = "assets/entities/ent_2.txt",
         .level_update = level_two_update
     };
 
     lvl_ctrl.arr[3] = (level) {
-        .room_path = "assets/maps/map_3.txt",
-        .ent_path = "assets/entities/ent_3.txt",
-        .level_update = level_three_update
+        .w = 16,
+        .h = 16,
+        .room_path = "assets/maps/map_end.txt",
+        .ent_path = "assets/entities/ent_end.txt",
+        .level_update = level_end_update
     };
 
-    lvl_ctrl.n = 5;
+    lvl_ctrl.arr[4] = (level) {
+        .w = 16,
+        .h = 16,
+        .room_path = "assets/maps/map_spikes.txt",
+        .ent_path = "assets/entities/ent_spikes.txt",
+        .level_update = level_spikes_update
+    };
+
+    lvl_ctrl.arr[5] = (level) {
+        .w = 32,
+        .h = 16,
+        .room_path = "assets/maps/map_scroll.txt",
+        .ent_path = "assets/entities/ent_scroll.txt",
+        .level_update = level_scroll_update
+    };
+
+    lvl_ctrl.n = 6;
 }
 
 
