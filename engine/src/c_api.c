@@ -45,9 +45,10 @@ void pixel(int x, int y, uint32_t c)
 
 void map()
 {
-    for (int v = 0; v < 16; v++) {
-        for (int u = 0; u < 16; u++) {
-            int i = control.data.map[v * 16 + u];
+    droom* room = &control.data.room_list[control.current_room];
+    for (int v = 0; v < room->h; v++) {
+        for (int u = 0; u < room->w; u++) {
+            int i = room->layout[v * room->w + u];
             if (i != 0)
                 tile(i, u * 8, v * 8);
         }
@@ -57,15 +58,16 @@ void map()
 int mapget(int x, int y)
 {
     if (x < 0 || x >= control.renderer.width || y < 0 || y >= control.renderer.height) return -1;
-
     int xn = x / 8;
     int yn = y / 8;
-    return control.data.map[yn * 16 + xn];
+
+    return control.data.room_list[control.current_room].layout[yn * 16 + xn];
 }
 
-
-void load_map(const char* path) {
-    data_map_load(&control.data, path);
+void set_room(int i)
+{
+    if (i < control.data.room_count) 
+        control.current_room = i;
 }
 
 
@@ -122,4 +124,15 @@ void line(int x1, int y1, int x2, int y2, uint32_t c)
 void text(const char* str, int x, int y, uint32_t c)
 {
     render_text(&control.renderer, str, c, x, y);
+}
+
+
+void splash(int n, int x, int y)
+{
+    if (n < control.data.splash_count) {
+        int w, h;
+        SDL_QueryTexture(control.data.splash_list[n], NULL, NULL, &w, &h);
+        SDL_Rect rct = { x, y, w, h };
+        SDL_RenderCopy(control.renderer.renderer, control.data.splash_list[n], NULL, &rct);
+    }
 }

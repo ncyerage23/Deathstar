@@ -78,4 +78,14 @@ void level_update();
 
 void debug_view();
 
+typedef enum {
+    START,
+    WIN,
+    LOSE,
+    PLAY,
+    PAUSE
+} GameMode;
+
+extern GameMode current_gm;
+
 #endif

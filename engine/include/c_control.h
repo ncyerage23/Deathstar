@@ -19,6 +19,8 @@
 
 typedef struct control {
     bool running;
+    int current_room;    
+
     dwindow window;
     drenderer renderer;
     ddata data;

@@ -51,7 +51,7 @@ bool input_update(dinput* input)
         else if (e.type == SDL_KEYDOWN || e.type == SDL_KEYUP) {
             SDL_Scancode sc = e.key.keysym.scancode;
 
-            if (sc == SDL_SCANCODE_ESCAPE) return false;
+            // if (sc == SDL_SCANCODE_ESCAPE) return false;
 
             DS_Key key = scancode_to_key[sc];
             if (key != DS_KEY_COUNT) {

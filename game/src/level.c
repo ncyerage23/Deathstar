@@ -105,7 +105,7 @@ void load_level(int n)
     has_coin = false;
     lvl_ctrl.current_level = n;
 
-    load_map(lvl_ctrl.arr[n].room_path);
+    set_room(n);
     load_ents(lvl_ctrl.arr[n].ent_path);
 }
 

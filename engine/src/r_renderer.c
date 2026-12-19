@@ -86,6 +86,12 @@ void render_start(drenderer* r)
 
     SDL_SetRenderDrawColor(r->renderer, 27, 27, 27, 0xff);
     SDL_RenderClear(r->renderer);
+
+    SDL_SetRenderDrawColor(r->renderer, 0, 0, 0, 0);
+    for (int i = 0; i < LAYER_COUNT; i++) {
+        SDL_SetRenderTarget(r->renderer, r->render_layer[i]);
+        SDL_RenderClear(r->renderer);
+    }
 }
 
 

@@ -15,7 +15,7 @@ void set_rects(ddata* data);
 
 
 /* ----- INIT/CLOSE ----- */
-bool data_init(ddata* data, const char* actor_path, const char* tile_path, SDL_Renderer* renderer, const char* map_path)
+bool data_init(ddata* data, const char* actor_path, const char* tile_path, SDL_Renderer* renderer)
 {
     if ( !(SDL_WasInit(SDL_INIT_VIDEO) & SDL_INIT_VIDEO) ) {
         printf("SDL was not initialized.\n");
@@ -35,8 +35,6 @@ bool data_init(ddata* data, const char* actor_path, const char* tile_path, SDL_R
     // set sprite/tile rects
     set_rects(data);
 
-    data_map_load(data, map_path);
-
     return true;
 }
 
@@ -48,6 +46,15 @@ void data_close(ddata* data)
 
     SDL_DestroyTexture(data->tiles);
     data->tiles = NULL;
+
+    for (int i = 0; i < data->room_count; i++)
+        free(data->room_list[i].layout);
+    data->room_count = 0;
+    
+    for (int i = 0; i < data->splash_count; i++) {
+        SDL_DestroyTexture(data->splash_list[i]);
+        data->splash_list[i] = NULL;
+    }
 }
 
 
@@ -112,7 +119,40 @@ bool data_map_load(ddata* data, const char* path)
         }
     }
 
-
     fclose(m);
     return true;
+}
+
+
+
+int data_load_room(ddata* data, const char* path)
+{
+    if (!data || data->room_count >= MAX_ROOMS-1) return -1;
+
+    FILE* f = fopen(path, "r");
+    if (f == NULL) return false;
+
+    int n = data->room_count;
+    droom* room = &data->room_list[n];
+
+    fscanf(f, "%d %d", &room->w, &room->h);
+    room->layout = (int*)malloc(sizeof(int) * room->w * room->h);
+
+    for (int y = 0; y < room->h; y++) {
+        for (int x = 0; x < room->w; x++) {
+            fscanf(f, "%d", &room->layout[y * 16 + x]);
+        }
+    }
+
+    data->room_count++;
+    return n;
+}
+
+
+int data_load_splash(ddata* data, SDL_Renderer* renderer, const char* path)
+{
+    if (!data || data->splash_count >= SPLASH_MAX-1) return -1;
+    data->splash_list[data->splash_count] = loadTexture(path, renderer);
+    data->splash_count++;
+    return data->splash_count-1;
 }

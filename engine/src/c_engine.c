@@ -66,10 +66,22 @@ bool engine_init()
         &control.data,
         "assets/images/actors.png",
         "assets/images/tiles.png",
-        control.renderer.renderer,
-        "assets/maps/map_1.txt"
+        control.renderer.renderer
     );
     if (!test) return false;
+
+    data_load_room(&control.data, "assets/maps/map_0.txt");
+    data_load_room(&control.data, "assets/maps/map_1.txt");
+    data_load_room(&control.data, "assets/maps/map_2.txt");
+    data_load_room(&control.data, "assets/maps/map_3.txt");
+    data_load_room(&control.data, "assets/maps/map_spikes.txt");
+
+    data_load_splash(&control.data, control.renderer.renderer, "assets/images/background.png");
+    data_load_splash(&control.data, control.renderer.renderer, "assets/images/start-screen.png");
+    data_load_splash(&control.data, control.renderer.renderer, "assets/images/win-screen.png");
+    data_load_splash(&control.data, control.renderer.renderer, "assets/images/lose-screen.png");
+    data_load_splash(&control.data, control.renderer.renderer, "assets/images/pause-thing.png");
+    
 
     test = input_init(
         &control.input
@@ -86,6 +98,8 @@ bool engine_init()
 
 
     control.running = true;
+    control.current_room = 0;
+
 
     return true;
 }
