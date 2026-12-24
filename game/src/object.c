@@ -13,9 +13,14 @@ object_list obj_list;
 
 void objlist_draw()
 {
-    for (int i = 0; i < obj_list.n; i++)
-        if (obj_list.arr[i].shown)
-            tile(obj_list.arr[i].tile, obj_list.arr[i].x, obj_list.arr[i].y);
+    for (int i = 0; i < obj_list.n; i++) {
+        if (obj_list.arr[i].shown) {
+            int ox = obj_list.arr[i].x - cam.x;
+            int oy = obj_list.arr[i].y - cam.y;
+            if (ox < 0 || oy < 0 || ox >= SCREEN_WIDTH || oy >= SCREEN_HEIGHT) continue;
+            tile(obj_list.arr[i].tile, ox, oy);
+        }
+    }
 }
 
 

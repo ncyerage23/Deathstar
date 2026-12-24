@@ -10,12 +10,9 @@
 
 
 bool has_key, has_coin;
-int current_level;
-level level_list[5];
-
-bool debug = false;
-
+bool debug = true;
 GameMode current_gm;
+Camera cam;
 
 
 void game_init()
@@ -28,6 +25,9 @@ void game_init()
     level_init();
     
     current_gm = START;
+
+    cam.x = 0;
+    cam.y = 0;
 }
 
 
@@ -36,6 +36,15 @@ void game_update()
     if (current_gm == PLAY) {
         player_update();
         enlist_update();
+
+        if (lvl_ctrl.current_level == 5) {
+            int start_x = 32;
+            int end_x = 159;
+
+            if (p.x >= start_x && p.x <= end_x) {
+                cam.x += p.dx;
+            }
+        }
 
         int en_collide = enlist_checkCollision();
         if (en_collide != -1) {
@@ -56,7 +65,8 @@ void game_update()
     else if (current_gm == START) {
         if (buttonp(DS_X) || buttonp(DS_C)) {
             current_gm = PLAY;
-            load_level(6);
+            // load_level(6);
+            load_level(5);
         }
 
         else if (buttonp(DS_ESCAPE)) quit();
@@ -70,16 +80,6 @@ void game_update()
 }
 
 
-void level_draw_test()
-{
-    if (lvl_ctrl.current_level != 5) {
-        map();
-        return;
-    }
-
-    map2(4, 0);     // works!
-}
-
 
 void game_draw()
 {   
@@ -89,11 +89,15 @@ void game_draw()
 
         layer(LAYER_LEVEL);
 
-        level_draw_test();
+        if (lvl_ctrl.arr[lvl_ctrl.current_level].w >= 16 || lvl_ctrl.arr[lvl_ctrl.current_level].h >= 16) 
+            map2(cam.x, cam.y);
+        else 
+            map();
+        
 
         layer(LAYER_SPRITE);
-        enlist_draw();
         objlist_draw();
+        enlist_draw();
 
         player_draw();
 
@@ -123,7 +127,10 @@ void game_draw()
         splash(0, 0, 0);
 
         layer(LAYER_LEVEL);
-        map();
+        if (lvl_ctrl.arr[lvl_ctrl.current_level].w >= 16 || lvl_ctrl.arr[lvl_ctrl.current_level].h >= 16) 
+            map2(cam.x, cam.y);
+        else 
+            map();
 
         layer(LAYER_SPRITE);
         enlist_draw();

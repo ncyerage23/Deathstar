@@ -17,7 +17,7 @@ void level_zero_update()
 void level_one_update()
 {
     int obj_collide = objlist_checkCollision();
-    if (obj_collide == 0 && buttonp(DS_C)) load_level(4);
+    if (obj_collide == 0 && buttonp(DS_C)) load_level(5);
 }
 
 
@@ -53,7 +53,11 @@ void level_spikes_update()
 void level_scroll_update()
 {
     int obj_collide = objlist_checkCollision();
-    if (obj_collide == 0 && buttonp(DS_C)) load_level(4);
+    if (has_key && obj_collide == 0 && buttonp(DS_C)) load_level(4);
+    if (!has_key && obj_collide == 1) {
+        has_key = true;
+        objlist_setShown(1, false);
+    }
 }
 
 

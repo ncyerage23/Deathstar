@@ -155,5 +155,5 @@ void player_update()
 
 void player_draw()
 {
-    sprite(p.sprite, (int)p.x, (int)p.y, !p.right, false);
+    sprite(p.sprite, (int)p.x - cam.x, (int)p.y, !p.right, false);
 }

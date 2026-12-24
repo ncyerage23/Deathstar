@@ -12,7 +12,6 @@
 
 /* ----- GLOBALS ----- */
 #define GRAVITY     0.3
-extern int current_map;
 extern bool has_key;
 extern bool has_coin;
 
@@ -42,6 +41,8 @@ extern player p;
 void player_init();
 void player_update();
 void player_draw();
+
+void debug_view();
 
 
 /* ----- LEVEL ----- */
@@ -78,8 +79,8 @@ void load_level(int n);
 void level_update();
 void reset_level();
 
-void debug_view();
 
+/* ----- GAME MODE ----- */
 typedef enum {
     START,
     WIN,
@@ -89,5 +90,14 @@ typedef enum {
 } GameMode;
 
 extern GameMode current_gm;
+
+
+/* ----- CAMERA ----- */
+typedef struct Camera {
+    int x, y;
+} Camera;
+
+extern Camera cam;
+
 
 #endif

@@ -81,12 +81,15 @@ void map2(int x, int y)
 
 int mapget(int x, int y)
 {
-    if (x < 0 || x >= control.renderer.width || y < 0 || y >= control.renderer.height) return -1;
+    int room = control.current_room;
+    int mw = control.data.room_list[room].w;
+    int mh = control.data.room_list[room].h;
+
+    if (x < 0 || x >= mw*8 || y < 0 || y >= mh*8) return -1;
     int xn = x / 8;
     int yn = y / 8;
 
-    int w = control.data.room_list[control.current_room].w;
-    return control.data.room_list[control.current_room].layout[yn * w + xn];
+    return control.data.room_list[control.current_room].layout[yn * mw + xn];
 }
 
 void set_room(int i)

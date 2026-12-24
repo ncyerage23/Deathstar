@@ -8,33 +8,93 @@
 #include "enemy.h"
 #include "object.h"
 
+
+/* ----- CONFIGS (what's drawn) ----- */
+bool player_box = false;
+bool enemy_box = false;
+bool obj_box = false;
+
+bool level_num = false;
+bool player_pos = true;
+bool player_norm_pos = true;
+bool cam_pos = true;
+
+
+/* ----- HELPER DECLARATIONS ----- */
+int text_y = 0;
+void print_line(char* line);
+void debug_boxes();
+void print_debug_text();
+
+
+/* ----- MAIN DEBUG FUNCTION ----- */
 void debug_view()
 {
-    for (int i = 0; i < obj_list.n; i++) {
-        object* o = &obj_list.arr[i];
-        if (!o->shown) continue;
-        DS_Rect or = { o->x, o->y, o->w, o->h };
-        rect(&or, 0x00ff00ff);
+    // collision boxes
+    debug_boxes();
+
+    // debug text
+    print_debug_text();
+}
+
+
+
+/* ----- HELPERS ----- */
+void debug_boxes()
+{
+    if (obj_box) {
+        for (int i = 0; i < obj_list.n; i++) {
+            object* o = &obj_list.arr[i];
+            if (!o->shown) continue;
+            DS_Rect or = { o->x, o->y, o->w, o->h };
+            rect(&or, 0x00ff00ff);
+        }
     }
 
-    for (int i = 0; i < en_list.n; i++) {
-        enemy* e = &en_list.arr[i];
-        if (!e->shown) continue;
-        DS_Rect er = { (int)e->x, (int)e->y, e->w, e->h };
-        rect(&er, 0xff0000ff);
+    if (enemy_box) {
+        for (int i = 0; i < en_list.n; i++) {
+            enemy* e = &en_list.arr[i];
+            if (!e->shown) continue;
+            DS_Rect er = { (int)e->x, (int)e->y, e->w, e->h };
+            rect(&er, 0xff0000ff);
+        }
     }
-    
-    DS_Rect pr = { (int)p.x, (int)p.y, p.w, p.h };
-    rect(&pr, 0x0000ffff);
+
+    if (player_box) {
+        DS_Rect pr = { (int)p.x - cam.x, (int)p.y - cam.y, p.w, p.h };
+        rect(&pr, 0x0000ffff);
+    }
+}
 
 
+void print_line(char* line) {
+    text(line, 0, text_y, 0xffffffff);
+    text_y += 17;
+}
+
+
+void print_debug_text()
+{
     char line[64];
-    snprintf(line, sizeof(line), "X: %d", (int)p.x);
-    text(line, 0, 0, 0xffffffff);
+    text_y = 0;
 
-    snprintf(line, sizeof(line), "Y: %d", (int)p.y);
-    text(line, 0, 17, 0xffffffff);
+    if (level_num) {
+        snprintf(line, sizeof(line), "LEVEL: %d", lvl_ctrl.current_level);
+        print_line(line);
+    }
 
-    snprintf(line, sizeof(line), "LEVEL: %d", lvl_ctrl.current_level);
-    text(line, 0, 34, 0xffffffff);
+    if (player_pos) {
+        snprintf(line, sizeof(line), "PLAYER: (%d, %d)", (int)p.x, (int)p.y);
+        print_line(line);
+    }
+
+    if (player_norm_pos) {
+        snprintf(line, sizeof(line), "PLAYER (norm): (%d, %d)", (int)(p.x / 8), (int)(p.y / 8));
+        print_line(line);
+    }
+
+    if (cam_pos) {
+        snprintf(line, sizeof(line), "CAMERA: (%d, %d)", cam.x, cam.y);
+        print_line(line);
+    }
 }

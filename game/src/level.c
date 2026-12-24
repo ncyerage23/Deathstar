@@ -127,6 +127,9 @@ void load_level(int n)
     enlist_clear();
     objlist_clear();
 
+    cam.x = 0;
+    cam.y = 0;
+
     has_key = false;
     has_coin = false;
     lvl_ctrl.current_level = n;

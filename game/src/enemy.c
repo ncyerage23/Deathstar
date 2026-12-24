@@ -106,7 +106,10 @@ void enemy_animate(enemy* e)
 void enemy_draw(enemy* e)
 {
     if (!e->shown) return;
-    sprite(4+e->sprite, (int)e->x, (int)e->y, !e->right, false);
+    int ex = (int)e->x - cam.x;
+    int ey = (int)e->y - cam.y;
+    if (ex < 0 || ey < 0 || ex >= SCREEN_WIDTH || ey >= SCREEN_HEIGHT) return;
+    sprite(4+e->sprite, ex, ey, !e->right, false);
 }
 
 
