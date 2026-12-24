@@ -14,10 +14,11 @@ bool player_box = false;
 bool enemy_box = false;
 bool obj_box = false;
 
-bool level_num = false;
+bool level_num = true;
 bool player_pos = true;
 bool player_norm_pos = true;
 bool cam_pos = true;
+bool player_d = true;
 
 
 /* ----- HELPER DECLARATIONS ----- */
@@ -68,7 +69,7 @@ void debug_boxes()
 
 
 void print_line(char* line) {
-    text(line, 0, text_y, 0xffffffff);
+    text(line, 0, text_y, 0xffffffff, true);
     text_y += 17;
 }
 
@@ -90,6 +91,11 @@ void print_debug_text()
 
     if (player_norm_pos) {
         snprintf(line, sizeof(line), "PLAYER (norm): (%d, %d)", (int)(p.x / 8), (int)(p.y / 8));
+        print_line(line);
+    }
+
+    if (player_d) {
+        snprintf(line, sizeof(line), "PLAYER D: (%.2f, %.2f)", p.dx, p.dy);
         print_line(line);
     }
 

@@ -21,7 +21,7 @@ bool buttonp(DS_Key k)
 
 void sprite(int num, int x, int y, bool flipx, bool flipy)
 {
-    if (num >= ACTOR_SPRITE_COUNT || x >= control.renderer.width || y >= control.renderer.height) return;   
+    // if (num >= ACTOR_SPRITE_COUNT || x >= control.renderer.width || y >= control.renderer.height) return;   
     
     SDL_Rect dst = { x, y, TILE_LEN, TILE_LEN };
     SDL_RendererFlip flip = ( (flipx) ? SDL_FLIP_HORIZONTAL : 0 ) | ( (flipy) ? SDL_FLIP_VERTICAL : 0 );
@@ -31,7 +31,7 @@ void sprite(int num, int x, int y, bool flipx, bool flipy)
 
 void tile(int num, int x, int y)
 {
-    if (num >= TILE_COUNT || x >= control.renderer.width || y >= control.renderer.height) return;
+    // if (num >= TILE_COUNT || x >= control.renderer.width || y >= control.renderer.height) return;
     
     SDL_Rect dst = { x, y, TILE_LEN, TILE_LEN };
     SDL_RenderCopy(control.renderer.renderer, control.data.tiles, &control.data.tile_rects[num], &dst);
@@ -39,7 +39,7 @@ void tile(int num, int x, int y)
 
 void pixel(int x, int y, uint32_t c)
 {
-    if (x >= control.renderer.width || y >= control.renderer.height) return;
+    // if (x >= control.renderer.width || y >= control.renderer.height) return;
     render_setPixel(&control.renderer, x, y, c);
 }
 
@@ -149,9 +149,9 @@ void line(int x1, int y1, int x2, int y2, uint32_t c)
 }
 
 
-void text(const char* str, int x, int y, uint32_t c)
+void text(const char* str, int x, int y, uint32_t c, bool nolayer)
 {
-    render_text(&control.renderer, str, c, x, y);
+    render_text(&control.renderer, str, c, x, y, nolayer);
 }
 
 

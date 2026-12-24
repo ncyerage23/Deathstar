@@ -17,62 +17,86 @@ void level_init()
     lvl_ctrl.current_level = -1;
 
     lvl_ctrl.arr[0] = (level) {
+        .id = 0,
         .w = 16,
         .h = 16,
-        .room_path = "assets/maps/map_0.txt",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_0.txt",
         .level_update = level_zero_update
     };
 
     lvl_ctrl.arr[1] = (level) {
+        .id = 1,
         .w = 16,
         .h = 16,
-        .room_path = "assets/maps/map_1.txt",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_1.txt",
         .level_update = level_one_update
     };
 
     lvl_ctrl.arr[2] = (level) {
+        .id = 2,
         .w = 16,
         .h = 16,
-        .room_path = "assets/maps/map_2.txt",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_2.txt",
         .level_update = level_two_update
     };
 
     lvl_ctrl.arr[3] = (level) {
+        .id = 3,
         .w = 16,
         .h = 16,
-        .room_path = "assets/maps/map_end.txt",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_end.txt",
         .level_update = level_end_update
     };
 
     lvl_ctrl.arr[4] = (level) {
+        .id = 4,
         .w = 16,
         .h = 16,
-        .room_path = "assets/maps/map_spikes.txt",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_spikes.txt",
         .level_update = level_spikes_update
     };
 
     lvl_ctrl.arr[5] = (level) {
+        .id = 5,
         .w = 32,
         .h = 16,
-        .room_path = "assets/maps/map_scroll.txt",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_scroll.txt",
         .level_update = level_scroll_update
     };
 
     lvl_ctrl.arr[6] = (level) {
+        .id = 6,
         .w = 16,
         .h = 16,
-        .room_path = "",
+        .cx = 0,
+        .cy = 0,
         .ent_path = "assets/entities/ent_gate.txt",
         .level_update = level_gate_update
     };
 
-    lvl_ctrl.n = 7;
+    lvl_ctrl.arr[7] = (level) {
+        .id = 7,
+        .w = 16,
+        .h = 24,
+        .cx = 0,
+        .cy = 64,
+        .ent_path = "assets/entities/ent_tower.txt",
+        .level_update = level_tower_update
+    };
+
+    lvl_ctrl.n = 8;
 }
 
 
@@ -127,8 +151,8 @@ void load_level(int n)
     enlist_clear();
     objlist_clear();
 
-    cam.x = 0;
-    cam.y = 0;
+    cam.x = lvl_ctrl.arr[n].cx;
+    cam.y = lvl_ctrl.arr[n].cy;
 
     has_key = false;
     has_coin = false;
@@ -145,8 +169,8 @@ void reset_level()
     objlist_clear();
     has_key = false;
     has_coin = false;
-    cam.x = 0;
-    cam.y = 0;
+    cam.x = lvl_ctrl.arr[lvl_ctrl.current_level].cx;
+    cam.y = lvl_ctrl.arr[lvl_ctrl.current_level].cy;
     load_ents(lvl_ctrl.arr[lvl_ctrl.current_level].ent_path);
 }
 

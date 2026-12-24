@@ -54,8 +54,8 @@ void render_setPixel(drenderer* r, int x, int y, uint32_t c);
 uint32_t render_getPixel(drenderer* r, int x, int y, RenderLayer l);
 
 
-// (not done) render text to current layer
-void render_text(drenderer* r, const char* str, uint32_t c, int x, int y);
+// render text to current layer
+void render_text(drenderer* r, const char* str, uint32_t c, int x, int y, bool nolayer);
 
 
 // (not done yet) render sprite, map, or tile (will need data struct or something)

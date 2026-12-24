@@ -157,14 +157,8 @@ void render_setPixel(drenderer* r, int x, int y, uint32_t c)
 {
     if (!r || !r->rendering) return;
 
-    void* pixels;
-    int pitch;
-    SDL_LockTexture(r->render_layer[r->current_layer], NULL, &pixels, &pitch);
-
-    uint32_t* row = (uint32_t*)((uint8_t*)pixels + y * pitch);
-    row[x] = c;
-
-    SDL_UnlockTexture(r->render_layer[r->current_layer]);
+    set_color(r, c);
+    SDL_RenderDrawPoint(r->renderer, x, y);
 }
 
 
@@ -194,11 +188,11 @@ void render_line(drenderer* r, int x1, int y1, int x2, int y2, uint32_t c)
 
 
 
-void render_text(drenderer* r, const char* str, uint32_t c, int x, int y)
+void render_text(drenderer* r, const char* str, uint32_t c, int x, int y, bool nolayer)
 {
     if (!r || !r->rendering) return;
 
-    SDL_SetRenderTarget(r->renderer, NULL);
+    if (nolayer) SDL_SetRenderTarget(r->renderer, NULL);
 
     uint8_t rr, g, b, a;
     rr = (c >> 24) & 0xff;
@@ -219,5 +213,5 @@ void render_text(drenderer* r, const char* str, uint32_t c, int x, int y)
     SDL_FreeSurface(surf);
     SDL_DestroyTexture(tex);
 
-    SDL_SetRenderTarget(r->renderer, r->render_layer[r->current_layer]);
+    if (nolayer) SDL_SetRenderTarget(r->renderer, r->render_layer[r->current_layer]);
 }

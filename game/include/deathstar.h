@@ -55,15 +55,14 @@ void level_end_update();
 void level_spikes_update();
 void level_scroll_update();
 void level_gate_update();
+void level_tower_update();
 
 
 typedef struct level {
     int w, h;
-    const char* room_path;
+    int id;
+    int cx, cy;
     const char* ent_path;
-
-    const char* filename;
-    void (*level_init)(void);
     void (*level_update)(void);
 } level;
 
@@ -83,6 +82,7 @@ void reset_level();
 /* ----- GAME MODE ----- */
 typedef enum {
     START,
+    INTRO,
     WIN,
     LOSE,
     PLAY,
@@ -99,5 +99,14 @@ typedef struct Camera {
 
 extern Camera cam;
 
+
+/* ----- GAME INTRO ----- */
+extern bool to_intro;
+extern float ipx, ipy;
+extern float iex, iey;
+
+void start_intro();
+void intro_update();
+void intro_draw();
 
 #endif

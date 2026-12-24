@@ -112,7 +112,7 @@ void player_update()
         p.state = FALLING;
     }
 
-    if (collide_down(p.x + p.dx, p.y + p.dy) == 11 || p.y > 128)
+    if (collide_down(p.x + p.dx, p.y + p.dy) == 11 || p.y > lvl_ctrl.arr[lvl_ctrl.current_level].h * 8)
         reset_level();
 
     p.x += p.dx;
@@ -155,5 +155,5 @@ void player_update()
 
 void player_draw()
 {
-    sprite(p.sprite, (int)p.x - cam.x, (int)p.y, !p.right, false);
+    sprite(p.sprite, (int)p.x - cam.x, (int)p.y - cam.y, !p.right, false);
 }
