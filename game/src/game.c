@@ -65,8 +65,7 @@ void game_update()
     else if (current_gm == START) {
         if (buttonp(DS_X) || buttonp(DS_C)) {
             current_gm = PLAY;
-            // load_level(6);
-            load_level(5);
+            load_level(6);
         }
 
         else if (buttonp(DS_ESCAPE)) quit();

@@ -145,6 +145,8 @@ void reset_level()
     objlist_clear();
     has_key = false;
     has_coin = false;
+    cam.x = 0;
+    cam.y = 0;
     load_ents(lvl_ctrl.arr[lvl_ctrl.current_level].ent_path);
 }
 

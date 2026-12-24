@@ -26,7 +26,7 @@ void enemy_patrol(enemy* e)
 
         int xcheck = (e->right) ? (e->x + 8) : e->x;
 
-        if (mapget(xcheck, e->y + 8) == 0) {
+        if (mapget(xcheck, e->y + 8) <= 0) {
             e->state = E_IDLE;
             e->anim = time();
             e->right = !e->right;
