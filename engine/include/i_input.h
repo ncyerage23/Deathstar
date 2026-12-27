@@ -14,6 +14,8 @@
 typedef struct dinput {
     bool key_held[DS_KEY_COUNT];
     bool key_pressed[DS_KEY_COUNT];
+
+    SDL_GameController* gamepad;
 } dinput;
 
 bool input_init(dinput* input);

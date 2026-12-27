@@ -14,7 +14,7 @@ bool engine_init()
 {
     bool test;
     
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) {
         printf("SDL could not be initialized :(\tSDL_Error: %s\n", SDL_GetError());
         return false;
     }
@@ -112,6 +112,7 @@ void engine_close()
     renderer_close(&control.renderer);
     window_close(&control.window);
     data_close(&control.data);
+    input_close(&control.input);
 
     SDL_ShowCursor(SDL_ENABLE);
 
