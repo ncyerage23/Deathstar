@@ -10,9 +10,9 @@
 
 
 /* ----- CONFIGS (what's drawn) ----- */
-bool player_box = false;
-bool enemy_box = false;
-bool obj_box = false;
+bool player_box = true;
+bool enemy_box = true;
+bool obj_box = true;
 
 bool level_num = true;
 bool player_pos = true;
@@ -47,7 +47,7 @@ void debug_boxes()
         for (int i = 0; i < obj_list.n; i++) {
             object* o = &obj_list.arr[i];
             if (!o->shown) continue;
-            DS_Rect or = { o->x, o->y, o->w, o->h };
+            DS_Rect or = { (int)p.x - o->x, (int)p.x - o->y, o->w, o->h };
             rect(&or, 0x00ff00ff);
         }
     }
@@ -56,7 +56,7 @@ void debug_boxes()
         for (int i = 0; i < en_list.n; i++) {
             enemy* e = &en_list.arr[i];
             if (!e->shown) continue;
-            DS_Rect er = { (int)e->x, (int)e->y, e->w, e->h };
+            DS_Rect er = { (int)p.x - (int)e->x, (int)p.x - (int)e->y, e->w, e->h };
             rect(&er, 0xff0000ff);
         }
     }
