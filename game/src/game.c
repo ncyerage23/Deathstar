@@ -13,7 +13,7 @@
 
 
 bool has_key, has_coin;
-bool debug = false;
+bool debug = true;
 GameMode current_gm;
 
 
@@ -77,12 +77,12 @@ void game_update()
     else if (current_gm == INTRO) {
         if (buttonp(DS_ESCAPE)) { current_gm = PAUSE; to_intro = true; }
 
+        intro_update();
+
         if (buttonp(DS_C)) {
             current_gm = PLAY;
             load_level(0);
         }
-
-        intro_update();
     }
     
 }
@@ -93,7 +93,11 @@ void game_draw()
 {   
     if (current_gm == PLAY) {
         layer(LAYER_BACKGROUND);
-        splash(0, 0, 0);
+
+        if (lvl_ctrl.arr[lvl_ctrl.current_level].w >= 16 || lvl_ctrl.arr[lvl_ctrl.current_level].h >= 16) 
+            splash_wrap(0, cam.x, cam.y);
+        else
+            splash_wrap(0, 0, 0);
 
         layer(LAYER_LEVEL);
 

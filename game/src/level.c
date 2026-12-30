@@ -99,7 +99,17 @@ void level_init()
         .level_update = level_tower_update
     };
 
-    lvl_ctrl.n = 8;
+    lvl_ctrl.arr[8] = (level) {
+        .id = 8,
+        .w = 32,
+        .h = 32,
+        .cx = 0,
+        .cy = 0,
+        .ent_path = "assets/entities/ent_test.txt",
+        .level_update = NULL
+    };
+
+    lvl_ctrl.n = 9;
 }
 
 
@@ -180,5 +190,6 @@ void reset_level()
 
 void level_update()
 {
-    lvl_ctrl.arr[lvl_ctrl.current_level].level_update();
+    void (*update_function)(void) = lvl_ctrl.arr[lvl_ctrl.current_level].level_update;
+    if (update_function != NULL) update_function();
 }

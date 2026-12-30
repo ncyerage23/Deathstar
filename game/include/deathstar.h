@@ -28,6 +28,7 @@ void level_spikes_update();
 void level_scroll_update();
 void level_gate_update();
 void level_tower_update();
+void level_test_update();
 
 
 /* ----- GAME MODE ----- */

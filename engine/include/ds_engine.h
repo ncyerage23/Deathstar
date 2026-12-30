@@ -45,6 +45,7 @@ void line(int x1, int y1, int x2, int y2, uint32_t c);
 void text(const char* str, int x, int y, uint32_t c, bool nolayer);
 
 void splash(int n, int x, int y);
+void splash_wrap(int n, int x, int y);
 
 
 /* ----- DATA ----- */

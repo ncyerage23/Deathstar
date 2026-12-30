@@ -13,15 +13,16 @@
 
 
 /* ----- CONFIGS (what's drawn) ----- */
-bool player_box = true;
-bool enemy_box = true;
-bool obj_box = true;
+bool player_box = false;
+bool enemy_box = false;
+bool obj_box = false;
 
-bool level_num = true;
+bool level_num = false;
 bool player_pos = true;
 bool player_norm_pos = true;
 bool cam_pos = true;
-bool player_d = true;
+bool cam_norm = true;
+bool player_d = false;
 
 
 /* ----- HELPER DECLARATIONS ----- */
@@ -104,6 +105,11 @@ void print_debug_text()
 
     if (cam_pos) {
         snprintf(line, sizeof(line), "CAMERA: (%d, %d)", cam.x, cam.y);
+        print_line(line);
+    }
+
+    if (cam_norm) {
+        snprintf(line, sizeof(line), "CAMERA (norm): (%d, %d)", cam.x/8, cam.y/8);
         print_line(line);
     }
 }

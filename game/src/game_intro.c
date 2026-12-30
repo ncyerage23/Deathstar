@@ -80,7 +80,6 @@ void intro_update()
         
         case INTRO_END:
             current_gm = PLAY;
-            load_level(0);
             break;
 
         default:
