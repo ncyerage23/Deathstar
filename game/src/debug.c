@@ -7,6 +7,9 @@
 #include "deathstar.h"
 #include "enemy.h"
 #include "object.h"
+#include "player.h"
+#include "camera.h"
+#include "level.h"
 
 
 /* ----- CONFIGS (what's drawn) ----- */

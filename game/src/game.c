@@ -7,12 +7,15 @@
 #include "deathstar.h"
 #include "object.h"
 #include "enemy.h"
+#include "camera.h"
+#include "level.h"
+#include "player.h"
 
 
 bool has_key, has_coin;
 bool debug = false;
 GameMode current_gm;
-Camera cam;
+
 
 
 void game_init()
@@ -30,23 +33,6 @@ void game_init()
     cam.y = 0;
 }
 
-
-static int clamp_cam(int target, int room_px)
-{
-    int max = room_px - 128;
-    if (target > max) target = max;
-    if (target < 0)   target = 0;
-    return target;
-}
-
-void cam_update()
-{
-
-    level* l = &lvl_ctrl.arr[lvl_ctrl.current_level];
-
-    cam.x = clamp_cam((int)p.x - 32, l->w * 8);  // same framing you have now
-    cam.y = clamp_cam((int)p.y - 60, l->h * 8);  // vertically centered
-}
 
 
 void game_update()

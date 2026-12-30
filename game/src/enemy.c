@@ -4,6 +4,8 @@
 
 #include "deathstar.h"
 #include "enemy.h"
+#include "player.h"
+#include "camera.h"
 
 enemy_list en_list;
 

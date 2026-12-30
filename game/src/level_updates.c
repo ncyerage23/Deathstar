@@ -1,5 +1,6 @@
 #include "deathstar.h"
 #include "object.h"
+#include "level.h"
 
 void level_zero_update()
 {

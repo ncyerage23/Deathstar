@@ -8,6 +8,8 @@
 
 #include "deathstar.h"
 #include "object.h"
+#include "camera.h"
+#include "player.h"
 
 object_list obj_list;
 

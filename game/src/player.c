@@ -3,6 +3,9 @@
  */
 
 #include "deathstar.h"
+#include "player.h"
+#include "camera.h"
+#include "level.h"
 
 player p;
 

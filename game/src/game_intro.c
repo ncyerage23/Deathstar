@@ -1,6 +1,7 @@
 /* DEATHSTAR -- intro skit thing */
 
 #include "deathstar.h"
+#include "level.h"
 
 bool to_intro = false;
 float ipx, ipy;

@@ -15,39 +15,11 @@
 extern bool has_key;
 extern bool has_coin;
 
-/* ----- PLAYER ----- */
-typedef enum {
-    IDLE,
-    RUNNING,
-    JUMPING,
-    FALLING,
-    LANDED,
-} PlayerState;
-
-typedef struct player {
-    float x, y;
-    float dx, dy;
-
-    int w, h;
-    int sprite;
-
-    PlayerState state;
-    bool right;
-
-    int anim;
-} player;
-
-extern player p;
-void player_init();
-void player_update();
-void player_draw();
-
+/* ----- DEBUG ----- */
 void debug_view();
 
 
-/* ----- LEVEL ----- */
-#define MAX_LEVELS  20
-
+/* ----- LEVEL UPDATE FUNCTIONS ----- */
 void level_zero_update();
 void level_one_update();
 void level_two_update();
@@ -56,27 +28,6 @@ void level_spikes_update();
 void level_scroll_update();
 void level_gate_update();
 void level_tower_update();
-
-
-typedef struct level {
-    int w, h;
-    int id;
-    int cx, cy;
-    const char* ent_path;
-    void (*level_update)(void);
-} level;
-
-typedef struct level_control {
-    int current_level;
-    level arr[MAX_LEVELS];
-    int n;
-} level_control;
-
-extern level_control lvl_ctrl;
-void level_init();
-void load_level(int n);
-void level_update();
-void reset_level();
 
 
 /* ----- GAME MODE ----- */
@@ -90,14 +41,6 @@ typedef enum {
 } GameMode;
 
 extern GameMode current_gm;
-
-
-/* ----- CAMERA ----- */
-typedef struct Camera {
-    int x, y;
-} Camera;
-
-extern Camera cam;
 
 
 /* ----- GAME INTRO ----- */

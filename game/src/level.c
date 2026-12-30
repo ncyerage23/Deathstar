@@ -5,6 +5,9 @@
 */
 
 #include "deathstar.h"
+#include "level.h"
+#include "camera.h"
+#include "player.h"
 #include "object.h"
 #include "enemy.h"
 #include <stdio.h>
